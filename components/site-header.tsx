@@ -16,9 +16,9 @@ import {
 const whatsappUrl = "https://wa.me/message/BHJIHS5E4QXDF1";
 
 const navigation = [
-  { href: "#servicios", label: "Servicios", number: "01" },
-  { href: "#proyectos", label: "Proyectos", number: "02" },
-  { href: "#nosotros", label: "Nosotros", number: "03" },
+  { href: "/#servicios", label: "Servicios", number: "01" },
+  { href: "/#proyectos", label: "Proyectos", number: "02" },
+  { href: "/#nosotros", label: "Nosotros", number: "03" },
 ];
 
 export function SiteHeader() {
@@ -57,7 +57,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-ink/15 bg-background">
       <div className="site-container flex h-20 items-center justify-between gap-8 px-5 sm:h-24 sm:px-8">
-        <a href="#inicio" aria-label="Nodra Studio, inicio">
+        <a href="/" aria-label="Nodra Studio, inicio">
           <Image
             src={nodraLogo}
             alt="Nodra Studio"
