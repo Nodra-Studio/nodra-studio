@@ -172,7 +172,7 @@ export default function Home() {
             <span className="size-2 bg-brand" aria-hidden="true" />
             Diseño y desarrollo digital
           </div>
-          <div className="my-20 lg:my-24">
+          <div className="my-20 flex flex-col gap-10 lg:my-24 xl:flex-row xl:items-end xl:justify-between xl:gap-8">
             <h1 className="font-display max-w-5xl text-[clamp(4.25rem,11vw,10.5rem)] font-semibold uppercase leading-[0.78] tracking-[-0.045em]">
               <span className="hero-line block">Creamos</span>
               <span className="hero-line block text-brand [animation-delay:100ms]">
@@ -182,6 +182,18 @@ export default function Home() {
                 digitales.
               </span>
             </h1>
+            <a
+              href="https://wa.me/message/BHJIHS5E4QXDF1"
+              target="_blank"
+              rel="noreferrer"
+              className="cta-quote shrink-0 self-end"
+            >
+              <span className="cta-quote-label">Cotizá tu proyecto</span>
+              <span className="cta-quote-arrow" aria-hidden="true">
+                <span>→</span>
+                <span>→</span>
+              </span>
+            </a>
           </div>
           <div className="grid gap-8 border-t border-ink/20 pt-6 sm:grid-cols-2 lg:grid-cols-[1fr_1.4fr]">
             <p className="text-sm uppercase tracking-[0.12em] text-muted-foreground">
