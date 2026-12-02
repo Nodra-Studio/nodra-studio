@@ -1,5 +1,4 @@
 import Image from "next/image";
-import nodraLogo from "@/public/brand/nodra-logo-web.webp";
 import armoniaImage from "@/public/projects/armonia-bienestar.webp";
 import gallinasImage from "@/public/projects/gallinas.webp";
 import iabotImage from "@/public/projects/iabot.webp";
@@ -7,6 +6,8 @@ import fabianImage from "@/public/projects/fabian-taller.webp";
 import { NodraMarkAssembly } from "@/components/nodra-mark-assembly";
 import { NodraMarkReveal } from "@/components/nodra-mark-reveal";
 import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import Link from "next/link";
 import {
   IconArrowUpRight,
   IconBrandFacebook,
@@ -46,6 +47,7 @@ const socialLinks = [
 const services = [
   {
     number: "01",
+    slug: "desarrollo-web",
     title: "Sitios web",
     description:
       "Landings y webs corporativas rápidas, claras y diseñadas para convertir visitas en oportunidades.",
@@ -53,6 +55,7 @@ const services = [
   },
   {
     number: "02",
+    slug: "tiendas-online",
     title: "Tiendas online",
     description:
       "Experiencias de compra simples de administrar, preparadas para vender y crecer junto a tu negocio.",
@@ -60,6 +63,7 @@ const services = [
   },
   {
     number: "03",
+    slug: "sistemas-web-a-medida",
     title: "Sistemas a medida",
     description:
       "Herramientas digitales que ordenan procesos, conectan información y resuelven necesidades reales.",
@@ -255,7 +259,18 @@ export default function Home() {
                   {service.number}
                 </span>
                 <h3 className="font-display text-4xl font-semibold uppercase leading-none tracking-[-0.025em] sm:text-5xl lg:col-span-4">
-                  {service.title}
+                  <Link
+                    href={`/${service.slug}`}
+                    className="inline-flex items-start gap-2 transition-colors hover:text-brand"
+                  >
+                    {service.title}
+                    <IconArrowUpRight
+                      size={24}
+                      className="mt-1 shrink-0 text-brand"
+                      aria-hidden="true"
+                      focusable="false"
+                    />
+                  </Link>
                 </h3>
                 <p className="max-w-xl text-lg leading-7 text-muted-foreground lg:col-span-4">
                   {service.description}
@@ -494,62 +509,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-white/20 bg-ink text-white">
-        <div className="site-container border-x border-white/20 px-5 py-10 sm:px-8 lg:px-12">
-          <div className="flex flex-col gap-12 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <Image
-                src={nodraLogo}
-                alt="Nodra Studio"
-                unoptimized
-                className="h-auto w-44 brightness-0 invert"
-              />
-              <p className="mt-5 text-sm text-white/50">
-                Diseño y desarrollo digital.
-              </p>
-              <ul className="mt-6 flex items-center gap-3">
-                {socialLinks.map(({ href, label, Icon, hoverRotate }) => (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={label}
-                      className="group flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/70 shadow-md transition-all duration-300 ease-out hover:scale-105 hover:border-brand hover:bg-brand hover:text-white hover:shadow-lg active:scale-95"
-                    >
-                      <Icon
-                        size={20}
-                        stroke={1.75}
-                        aria-hidden="true"
-                        focusable="false"
-                        className={`transition-transform duration-300 ${hoverRotate}`}
-                      />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
-              <a className="footer-link" href="#servicios">
-                Servicios
-              </a>
-              <a className="footer-link" href="#proyectos">
-                Proyectos
-              </a>
-              <a className="footer-link" href="#nosotros">
-                Nosotros
-              </a>
-              <a className="footer-link" href="#contacto">
-                Contacto
-              </a>
-            </div>
-          </div>
-          <div className="mt-16 flex flex-col gap-3 border-t border-white/20 pt-6 text-xs uppercase tracking-widest text-white/40 sm:flex-row sm:justify-between">
-            <span>© {new Date().getFullYear()} Nodra Studio</span>
-            <span>Buenos Aires · Málaga</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
