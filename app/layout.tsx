@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { SITE_URL, organizationJsonLd } from "@/lib/site";
 
 const barlow = localFont({
   src: [
@@ -33,7 +34,7 @@ const barlowCondensed = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nodrastudio.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Nodra Studio — Diseño y desarrollo digital",
     template: "%s — Nodra Studio",
@@ -83,12 +84,9 @@ export const metadata: Metadata = {
       },
     ],
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
   icons: {
     icon: "/brand/nodra-mark.webp",
+    apple: "/brand/nodra-studio-logo-square.png",
   },
 };
 
@@ -99,7 +97,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${barlow.variable} ${barlowCondensed.variable}`}>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
